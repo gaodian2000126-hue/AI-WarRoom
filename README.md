@@ -10,6 +10,23 @@
 
 ---
 
+## 界面预览
+
+![AI-WarRoom 多 AI 群聊协作主界面](docs/screenshots/01-group-chat.png)
+
+<details>
+<summary>查看更多界面截图（任务交办面板 & MCP 连接中心）</summary>
+
+#### 多端任务交办（副本工作区隔离 + 复核汇总）
+![AI-WarRoom 任务交办面板](docs/screenshots/02-dispatch-panel.png)
+
+#### 连接中心（本机客户端发现 + 按群/成员精细授权）
+![AI-WarRoom 连接中心](docs/screenshots/03-connections-center.png)
+
+</details>
+
+---
+
 ## 为什么做 AI-WarRoom？
 
 平时同时用多个 AI 工具（Codex、DeepSeek、Claude、Qwen、Gemini / Antigravity 等）时，经常要在七八个窗口之间来回复制粘贴上下文。**AI-WarRoom** 在本机起一个轻量级群聊与任务工作台，把它们聚到同一个房间里协作：
@@ -25,13 +42,13 @@
 
 ---
 
-## 10 秒快速开始（源码一键启动）
+## 10 秒快速开始
 
-### 环境要求
-- **Python 3.11+**（无需 `pip install` 任何第三方包）
-- 现代浏览器（Edge / Chrome / Firefox）
+### 方式一：Windows 一键便携包（推荐非开发者）
+直接前往右侧 **[Releases](https://github.com/gaodian2000126-hue/AI-WarRoom/releases)** 下载最新 `AI-WarRoom-*-Windows-x64.zip`，解压后双击 `AI-WarRoom.exe` 即可启动独立桌面窗口（内置 Python 运行时，无需单独配置环境）。
 
-### 1. 克隆并启动
+### 方式二：源码一键启动（Windows / macOS / Linux）
+- **环境要求**：Python 3.11+（无需 `pip install` 任何第三方包）+ 现代浏览器（Edge / Chrome / Firefox）
 
 ```bash
 git clone https://github.com/gaodian2000126-hue/AI-WarRoom.git
