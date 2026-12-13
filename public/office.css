@@ -1,0 +1,443 @@
+/* Task panel uses the chat palette and stays in its original drawer. */
+#workbenchPanel {
+  padding: 0 clamp(12px, 2vw, 18px) 16px;
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+#workbenchPanel .wb-header {
+  position: sticky;
+  top: 0;
+  padding: 15px 0 10px;
+  background: var(--bg-drawer);
+  z-index: 1;
+}
+#workbenchPanel .wb-section { padding: 2px 0; min-width: 0; flex: none; }
+#workbenchPanel .wb-section + .wb-section { border-top: 1px solid var(--ga-line); padding-top: 18px; }
+#workbenchPanel .wb-section h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ga-ink);
+}
+#officeSummary { margin-left: 6px; font-weight: 400; font-size: 12px; color: var(--ga-muted); }
+#officeFilter {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ga-secondary);
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-line);
+  border-radius: 8px;
+  padding: 5px;
+  max-width: 44%;
+}
+#workbenchPanel .wb-newtask { margin: 10px 0; }
+#workbenchPanel .wb-newtask input { font-size: 13px; }
+#workbenchPanel #btnAddTask, #officeDetails #officeSave {
+  border: 0;
+  border-radius: 8px;
+  background: var(--ga-accent);
+  color: var(--ga-on-accent);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+#workbenchPanel #btnAddTask:hover, #officeDetails #officeSave:hover { background: var(--ga-accent-hover); }
+#workbenchPanel .wb-tasks { gap: 0; min-width: 0; }
+#workbenchPanel .wb-task {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ga-line);
+  background: transparent;
+  color: var(--ga-ink);
+  text-align: left;
+  border-radius: 0;
+  padding: 11px 7px;
+  font-family: inherit;
+  opacity: 1;
+}
+#workbenchPanel .wb-task:last-child { border-bottom: 0; }
+#workbenchPanel .wb-task:hover { background: var(--ga-hover); box-shadow: none; transform: none; }
+#workbenchPanel .wb-task-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.6;
+}
+#workbenchPanel .wb-task-meta { font-size: 12px; min-width: 0; margin-top: 6px; gap: 10px; }
+#workbenchPanel .wb-task-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#workbenchPanel .wb-task-status::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#workbenchPanel .office-owner { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#workbenchPanel .wb-empty { padding: 14px 0 20px; line-height: 1.6; }
+#workbenchPanel .wb-param input { max-width: 46%; min-width: 0; }
+#workbenchPanel :focus-visible, #officeDetails :focus-visible { outline: var(--ga-outline); outline-offset: 2px; }
+
+#officeDetails {
+  width: min(472px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid var(--ga-line);
+  background: var(--ga-surface);
+  box-shadow: var(--ga-popup-shadow);
+  color: var(--ga-ink);
+  overscroll-behavior: contain;
+}
+#officeDetails::backdrop { background: rgb(20 20 16 / 36%); }
+#officeForm { padding: 0 clamp(14px,4vw,24px); }
+#officeForm header, #officeForm footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--ga-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+#officeForm header { top: 0; }
+#officeForm footer { bottom: 0; border-top: 1px solid var(--ga-line); }
+#officeForm h2 { font-size: 17px; font-weight: 650; margin: 0; }
+#officeForm button {
+  font: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ga-ink);
+  border: 1px solid var(--ga-line);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+#officeForm #officeClose { border: 0; font-size: 21px; line-height: 1; padding: 6px 10px; }
+#officeForm button:hover { background: var(--ga-hover); }
+#officeFields { margin: 0; padding: 0 0 15px; min-width: 0; display: grid; gap: 14px; border: 0; }
+#officeFields .office-pair { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 12px; }
+#officeFields label { display: grid; gap: 6px; min-width: 0; color: var(--ga-secondary); font-size: 13px; font-weight: 500; }
+#officeFields :is(input,textarea,select) {
+  border-radius: 8px;
+  border: 1px solid var(--ga-control-line);
+  background: var(--ga-surface);
+  color: var(--ga-ink);
+  min-width: 0;
+  width: 100%;
+  padding: 8px 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+#officeFields textarea { resize: vertical; }
+#officeMeta, #officeError, #officeConflict { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; color: var(--ga-muted); }
+#officeError:not(:empty) { color: var(--ga-danger); margin-bottom: 10px; }
+#officeConflict:not([hidden]) { background: var(--ga-tint); color: var(--ga-ink); padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+#officeConflict span { display: block; margin-bottom: 6px; }
+#officeConflict button { background: var(--ga-surface); margin: 0 6px 4px 0; }
+@media(max-height:560px) {
+  #officeForm header, #officeForm footer { padding: 7px 0; }
+  #officeFields { gap: 9px; }
+  #officeFields textarea { height: 62px; }
+}
+
+/* Shared native dialogs keep keyboard navigation inside the active surface. */
+#workbenchPanel #officeParallel {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex: none;
+  background: var(--ga-tint);
+  color: var(--ga-accent);
+  border: 1px solid color-mix(in srgb, var(--ga-accent) 20%, transparent);
+  padding: 10px 13px;
+  border-radius: 10px;
+  font: 650 14px/1.5 var(--ga-ui-font);
+  text-align: left;
+  cursor: pointer;
+}
+#workbenchPanel #officeParallel span { margin-left: auto; font: 500 23px/18px sans-serif; }
+#workbenchPanel #officeParallel:hover { background: var(--ga-accent); color: var(--ga-on-accent); }
+#officeClaim:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--ga-tint);
+  color: var(--ga-secondary);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#officeClaim span { flex: 1 1 180px; }
+#officeFields:disabled :disabled { opacity: 1; color: var(--ga-secondary); background: var(--ga-canvas); }
+#officeDetails button:disabled { opacity: .5; cursor: default; }
+#officeRelease { background: var(--ga-surface); }
+
+:is(#parallelDialog,#parallelConfirm) {
+  --office-pad: clamp(14px, 3vw, 24px);
+  max-width: none;
+  max-height: calc(100dvh - 30px);
+  width: min(920px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ga-line);
+  border-radius: 17px;
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  box-shadow: var(--ga-popup-shadow);
+  font: 400 14px/1.55 var(--ga-ui-font);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+:is(#parallelDialog,#parallelConfirm)::backdrop { background: rgb(15 20 18 / 40%); }
+#parallelDialog[open] { display: flex; flex-direction: column; height: min(820px,calc(100dvh - 52px)); overflow: hidden; }
+#parallelDialog[open]:has(#parallelPlan:not([hidden]) #parallelCards:empty),
+#parallelDialog[open]:has(#parallelProgress:not([hidden]) #parallelEmpty:not([hidden])) {
+  height: fit-content;
+  max-height: calc(100dvh - 18px);
+  width: min(750px,calc(100vw - 32px));
+}
+:is(#parallelDialog,#parallelConfirm) [hidden] { display: none !important; }
+:is(#parallelDialog,#parallelConfirm) :focus-visible { outline: var(--ga-outline); outline-offset: 2px; }
+:is(#parallelDialog,#parallelConfirm) :is(h2,h3,p,fieldset) { margin: 0; padding: 0; border: none; min-width: 0; }
+:is(#parallelDialog,#parallelConfirm) h2 { font-size: 18px; font-weight: 660; line-height: 1.5; }
+#parallelDialog h3 { font-size: 14px; font-weight: 650; line-height: 1.5; }
+:is(#parallelDialog,#parallelConfirm) :is(button,select,input,textarea) {
+  margin: 0;
+  padding: 7px 10px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--ga-line);
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  font: inherit;
+}
+:is(#parallelDialog,#parallelConfirm) :is(input:not([type=checkbox]),textarea,select) {
+  border-color: color-mix(in srgb, var(--ga-control-line) 56%, var(--ga-line));
+  width: 100%;
+}
+:is(#parallelDialog,#parallelConfirm) textarea { resize: vertical; min-height: 54px; }
+#parallelDialog :is(textarea,input)::placeholder { color: var(--ga-muted); }
+:is(#parallelDialog,#parallelConfirm) :is(button,select) { cursor: pointer; font-size: 13px; font-weight: 500; }
+:is(#parallelDialog,#parallelConfirm) button { padding-inline: 13px; }
+:is(#parallelDialog,#parallelConfirm) button:enabled:hover { background: var(--ga-hover); }
+:is(#parallelDialog,#parallelConfirm) button.parallel-primary {
+  border-color: transparent;
+  font-weight: 600;
+  color: var(--ga-on-accent);
+  background: var(--ga-accent);
+}
+:is(#parallelDialog,#parallelConfirm) button.parallel-primary:enabled:hover { background: var(--ga-accent-hover); }
+#parallelDialog :disabled:not(fieldset) { opacity: .55; cursor: default; }
+#parallelDialog button.parallel-link {
+  padding: 0;
+  border: none;
+  color: var(--ga-accent);
+  text-align: left;
+  background: transparent;
+}
+#parallelDialog button.parallel-link:enabled:hover { color: var(--ga-accent-hover); text-decoration: underline; }
+.parallel-title, .parallel-line, .parallel-header, .parallel-foot, .parallel-buttons, .parallel-tabs, .parallel-group-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+.parallel-line, .parallel-group-head, .parallel-foot { justify-content: space-between; }
+.parallel-buttons { justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.parallel-header, .parallel-foot {
+  flex: none;
+  padding: 13px var(--office-pad);
+}
+.parallel-header { border-bottom: 1px solid var(--ga-line); gap: 16px; }
+.parallel-title { margin-right: auto; }
+.parallel-title h2 { flex: none; }
+#parallelRoom { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: var(--ga-muted); font-size: 13px; }
+.parallel-tabs { padding: 3px; background: var(--ga-sidebar); border-radius: 10px; gap: 0; flex: none; }
+#parallelDialog .parallel-tabs button { background: transparent; border: none; padding: 6px 15px; color: var(--ga-secondary); }
+#parallelDialog .parallel-tabs button[aria-pressed=true] { background: var(--ga-surface); box-shadow: var(--ga-shadow); color: var(--ga-accent); font-weight: 650; }
+#parallelDialog #parallelClose { padding: 5px 9px; font: 400 22px/1 var(--ga-ui-font); border: none; flex: none; }
+#parallelBody {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--office-pad) 22px;
+  scroll-padding-block: 15px;
+  background: var(--ga-canvas);
+}
+.parallel-peers { padding: 16px 0; border-bottom: 1px solid var(--ga-line); margin-bottom: 18px; }
+#parallelAccess {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: baseline;
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--ga-sidebar);
+  color: var(--ga-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+#parallelAccessTitle { color: var(--ga-ink); font-weight: 630; }
+#parallelAccess:is([data-state=ready],[data-state=pending]) { background: var(--ga-tint); }
+#parallelAccess:is([data-state=ready],[data-state=pending]) strong { color: var(--ga-accent); }
+#parallelAccess:is([data-state=missing],[data-state=needed]) strong { color: var(--ga-danger); }
+#parallelAccessTip:empty { display: none; }
+#parallelSessions {
+  padding: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 112px;
+  overflow: auto;
+  color: var(--ga-muted);
+  font-size: 13px;
+}
+.parallel-peer {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ga-secondary);
+  padding: 4px 9px;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-line);
+  border-radius: 9px;
+}
+.parallel-peer::before { width: 7px; height: 7px; border-radius: 50%; background: var(--ga-status-ok); content: ""; }
+.parallel-peer b { color: var(--ga-ink); font-weight: 600; }
+#parallelDialog label:not(.parallel-choice) { display: grid; gap: 5px; font-size: 13px; min-width: 0; color: var(--ga-secondary); }
+#parallelDialog .parallel-goal { font-size: 14px; font-weight: 600; color: var(--ga-ink); }
+#parallelDialog #parallelGoal { padding: 10px 12px; font-weight: 400; }
+#parallelDialog #parallelCount { width: auto; }
+.parallel-note, #parallelStats { color: var(--ga-muted); font-size: 13px; }
+#parallelEditor { display: grid; gap: 12px; }
+#parallelEditor > .parallel-line { flex-wrap: wrap; }
+#parallelEditor > .parallel-line .parallel-buttons { margin-left: auto; }
+#parallelCards, #parallelTasks {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+#parallelCards:empty { display: none; }
+#parallelCards:empty + #parallelHint { padding: 20px 0; border-top: 1px solid var(--ga-line); }
+.parallel-card, .parallel-task {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--ga-line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--ga-surface);
+  gap: 10px;
+}
+#parallelDialog .parallel-card h3 { font-size: 14px; color: var(--ga-accent); flex: none; }
+#parallelDialog .parallel-card label.parallel-owner { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; }
+#parallelDialog .parallel-owner select { padding: 5px; background: var(--ga-canvas); max-width: 160px; }
+#parallelDialog #parallelBatch { flex: 1; width: auto; font-size: 14px; font-weight: 600; }
+#parallelStats { flex: none; }
+#parallelMeter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: none;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 6px;
+  accent-color: var(--ga-accent);
+  appearance: none;
+}
+#parallelMeter::-webkit-progress-bar { background: var(--ga-line); }
+#parallelMeter::-webkit-progress-value { background: var(--ga-accent); }
+#parallelDialog #parallelRunner { margin: 0 0 15px; }
+#parallelDialog #parallelEmpty { color: var(--ga-muted); text-align: center; padding: 40px 0; }
+#parallelDialog #parallelEmpty p { margin: 10px 0 15px; }
+.parallel-task-top { display: flex; align-items: start; gap: 8px; justify-content: space-between; }
+#parallelDialog .parallel-task-top .parallel-link { font-size: 14px; color: var(--ga-ink); font-weight: 630; overflow-wrap: anywhere; }
+.parallel-status {
+  border-radius: 6px;
+  font-size: 12px;
+  flex: none;
+  color: var(--ga-secondary);
+  background: var(--ga-hover);
+  padding: 2px 7px;
+}
+.parallel-status[data-status=review],.parallel-status[data-status=doing] { color: var(--ga-accent); background: var(--ga-tint); }
+.parallel-status[data-status=done] { color: var(--ga-status-ok); background: var(--ga-tint); }
+.parallel-result,.parallel-files { white-space: pre-wrap; font-size: 13px; overflow: auto; max-height: 180px; }
+.parallel-files { font-size: 12px; color: var(--ga-secondary); background: var(--ga-canvas); border-radius: 8px; padding: 7px 10px; max-height: 104px; }
+.parallel-task .parallel-buttons { padding-top: 10px; border-top: 1px solid var(--ga-line); }
+#parallelDialog .parallel-task .parallel-buttons button { padding: 5px 9px; }
+.parallel-choice { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; font-size: 13px; color: var(--ga-secondary); cursor: pointer; }
+#parallelDialog .parallel-choice input { width: 16px; height: 16px; padding: 0; accent-color: var(--ga-accent); cursor: pointer; }
+.parallel-foot { flex-wrap: wrap; border-top: 1px solid var(--ga-line); font-size: 13px; color: var(--ga-accent); }
+.parallel-foot .parallel-buttons { margin-left: auto; }
+.parallel-connection, #parallelDialog .is-error { color: var(--ga-danger); font-size: 13px; }
+.parallel-connection:has(#parallelRetry[hidden]), #parallelFeedback:empty,
+.parallel-foot:has(#parallelRetry[hidden]):has(#parallelFeedback:empty):not(:has(.parallel-buttons button:not([hidden]))) { display: none; }
+#parallelFeedback,.parallel-connection { flex: 1 1 210px; max-height: 70px; overflow: auto; }
+#parallelDialog #parallelRetry { margin-left: 8px; padding-block: 3px; }
+#parallelConfirm { width: min(490px, calc(100vw - 28px)); padding: var(--office-pad); }
+#parallelConfirm p { font-size: 14px; line-height: 1.7; color: var(--ga-secondary); white-space: pre-wrap; margin-top: 13px; }
+#parallelConfirm .parallel-buttons { margin-top: 20px; }
+#parallelConfirm textarea { margin-top: 12px; font-size: 13px; }
+@media (max-width: 760px) {
+  #parallelCards, #parallelTasks { grid-template-columns: minmax(0,1fr); }
+  .parallel-group-head { flex-wrap: wrap; }
+  #parallelDialog #parallelBatch { flex-basis: 255px; }
+}
+@media (max-width: 555px) {
+  #parallelDialog[open] { width: calc(100vw - 12px); max-height: none; height: calc(100dvh - 12px); border-radius: 13px; }
+  .parallel-header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; padding-block: 8px; }
+  .parallel-title { max-width: 100%; }
+  .parallel-tabs { order: 3; grid-column: 1 / -1; width: 100%; }
+  #parallelDialog .parallel-tabs button { flex: 1; }
+  .parallel-card,.parallel-task { padding: 12px; }
+  .parallel-foot { gap: 6px; padding-block: 9px; }
+  .parallel-foot .parallel-buttons { width: 100%; }
+  #parallelDialog .parallel-foot button { padding-inline: 9px; }
+  #parallelDialog .parallel-owner select { width: min(36vw, 150px); }
+}
+@media (max-height: 570px) {
+  .parallel-header, .parallel-foot { padding-block: 7px; }
+  .parallel-peers { padding-block: 10px; margin-bottom: 12px; }
+  #parallelSessions { max-height: 75px; }
+  #parallelFeedback,.parallel-connection { max-height: 46px; }
+}
+
+

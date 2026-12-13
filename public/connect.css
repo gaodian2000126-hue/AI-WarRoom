@@ -1,0 +1,101 @@
+html:root[data-ga-ui="ai-warroom"] {
+  .chat-topbar-actions #connectionButton { gap:6px; font-size:13px; min-width:32px; position:relative }
+  #connectionButton::before { display:none }
+  #connectionButton b { min-width:17px; height:17px; padding:0 3px; border-radius:9px; background:var(--ga-tint); color:var(--ga-accent); font:600 11px/17px system-ui }
+  #connectionButton[data-status=pending] b { background:#a3481b; color:white }
+  #connectionButton[data-status=lost] b { background:var(--ga-danger); color:var(--ga-surface) }
+  #configModal {
+    width:min(668px,calc(100vw - 28px)); max-width:none; padding:0;
+    max-height:min(760px,calc(100dvh - 36px)); background:var(--ga-surface); color:var(--ga-ink);
+    border:1px solid var(--ga-line); border-radius:18px; box-shadow:var(--ga-popup-shadow);
+    margin:auto; font-size:14px; line-height:1.6; overflow:hidden;
+  }
+  #configModal[open] { display:flex; flex-direction:column }
+  #configModal::backdrop { background:rgb(25 27 25 / 30%); backdrop-filter:blur(2px) }
+  #configModal button { font-family:inherit; border:none; font-size:13px; cursor:pointer; color:var(--ga-secondary); background:transparent; border-radius:8px; padding:7px 11px }
+  #configModal button:hover { background:var(--ga-hover) }
+  #configModal button:disabled { cursor:default }
+  #configModal :is(h2,h3,p) { margin:0 }
+  #configModal h2 { font-size:20px; font-weight:650 }
+  #configModal h3 { font-size:16px; font-weight:650; margin-bottom:5px; overflow-wrap:anywhere }
+  #configModal p { color:var(--ga-muted); font-size:13px; line-height:1.65; overflow-wrap:anywhere }
+  #configModal .cx-head, #configModal footer, .cx-line,.cx-actions,.cx-name,#cxTabs { display:flex; align-items:center; gap:8px }
+  #configModal .cx-head, #configModal footer,.cx-line { justify-content:space-between; gap:14px }
+  #configModal .cx-head { padding:22px 26px 12px; flex:none }
+  #configModal #cxClose { font-size:22px; color:var(--ga-muted); width:34px; height:34px; padding:0; align-self:flex-start }
+  #cxEndpoint { color:var(--ga-muted); font:12px/1.6 Consolas,monospace; margin-top:3px; user-select:all }
+  #cxTabs { padding:0 24px; border-bottom:1px solid var(--ga-line); flex:none }
+  #configModal #cxTabs button { position:relative; border-radius:0; padding:9px 6px 12px; font-size:14px; margin-right:12px; white-space:nowrap }
+  #configModal #cxTabs button:hover { color:var(--ga-accent); background:transparent }
+  #configModal #cxTabs button[aria-pressed=true] { color:var(--ga-accent); font-weight:600 }
+  #cxTabs button[aria-pressed=true]::after { content:''; position:absolute; background:var(--ga-accent); height:2px; inset:auto 0 -1px; border-radius:3px }
+  #cxBody { padding:21px 26px; min-height:0; flex:auto; overflow:auto; overscroll-behavior:contain }
+  #configModal .cx-lead { margin-bottom:12px }
+  .cx-row { padding:15px 0; border-bottom:1px solid var(--ga-line) }
+  .cx-line>div:first-child { min-width:0 }
+  .cx-name { font-weight:600; flex-wrap:wrap; margin-bottom:3px; overflow-wrap:anywhere }
+  .cx-tag { color:var(--ga-secondary); background:var(--ga-sidebar); font-size:11px; line-height:20px; padding:0 7px; border-radius:7px; font-weight:500 }
+  .cx-tag.good { background:var(--ga-tint); color:var(--ga-accent) }
+  .cx-actions { flex:none; justify-content:flex-end; flex-wrap:wrap; gap:6px }
+  #configModal .cx-action, #configModal #cxRefresh { border:1px solid var(--ga-line); color:var(--ga-ink); white-space:nowrap }
+  #configModal .cx-action.primary { color:var(--ga-on-accent); background:var(--ga-accent); border-color:transparent; font-weight:500 }
+  #configModal .cx-action.primary:hover { background:var(--ga-accent-hover) }
+  .cx-explain { color:var(--ga-secondary); background:var(--ga-sidebar); margin:18px 0 10px; border-radius:10px; padding:13px 16px; line-height:1.7; font-size:13px; overflow-wrap:anywhere }
+  .cx-empty { padding:35px 12px 24px; text-align:center }
+  #configModal .cx-empty p { margin:8px 0 14px }
+  #configModal details { padding:14px 0 3px }
+  #configModal summary { color:var(--ga-secondary); font-size:13px; cursor:pointer }
+  #configModal .cx-review { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); padding:3px 0 15px }
+  #configModal .cx-review p { font-size:14px; color:var(--ga-secondary) }
+  #configModal .cx-review label { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+  #configModal select { color:inherit; font:inherit; max-width:100%; border-radius:8px; background:var(--ga-canvas); border:1px solid var(--ga-line); padding:7px }
+  #configModal input { accent-color:var(--ga-accent); width:16px; height:16px }
+  #configModal pre { max-height:28dvh; overflow:auto; white-space:pre-wrap; padding:14px; border:1px solid var(--ga-line); border-radius:10px; font:13px/1.65 Consolas,monospace; color:var(--ga-ink); background:var(--ga-canvas); overflow-wrap:anywhere; margin:0; user-select:text }
+  #configModal footer { padding:12px 26px; border-top:1px solid var(--ga-line); flex:none }
+  #cxTip { color:var(--ga-secondary); font-size:13px; overflow-wrap:anywhere }
+  @container (max-width:730px) {
+    .chat-topbar-actions #connectionButton { padding:0 6px }
+    #connectionButton span { display:none }
+    #connectionButton b { position:absolute; top:-4px; right:-4px }
+  }
+  @media (max-width:580px) {
+    #configModal { width:calc(100vw - 14px); max-height:calc(100dvh - 16px) }
+    #configModal .cx-head, #configModal footer, #cxBody { padding:14px 16px }
+    .cx-line { align-items:start; flex-direction:column; gap:9px }
+    #cxTabs { padding:0 12px; gap:6px; justify-content:space-between; overflow-x:auto; flex-shrink:0 }
+    #configModal #cxTabs button { flex:none; white-space:nowrap }
+    #configModal #cxTabs button { padding:8px 3px; margin-right:0; font-size:13px }
+  }
+}
+#removeKeyRow[hidden] {display:none!important}
+#cxTeamRequest[hidden] {display:none!important}
+#cxTeamRequest {
+  display:flex; flex:none; align-items:center; justify-content:space-between; gap:6px 14px;
+  width:100%; padding:10px 18px; font:inherit; font-size:13px; line-height:1.5;
+  text-align:left; color:var(--ga-ink); background:var(--ga-tint);
+  cursor:pointer; border:0; border-bottom:1px solid var(--ga-line);
+}
+#cxTeamRequest span {min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cxTeamRequest strong {margin-right:12px}
+#cxTeamRequest em {flex:none;font-style:normal;font-weight:600;color:var(--ga-accent)}
+#cxTeamRequest:hover em {text-decoration:underline}
+#cxTeamRequest:focus-visible {outline:2px solid var(--ga-accent);outline-offset:-3px}
+@container (max-width:480px) {
+  #cxTeamRequest {padding:8px 12px}
+  #cxTeamRequest strong {display:block}
+}
+#configModal .cx-team-card {border:1px solid var(--ga-line);border-radius:12px;padding:14px 16px;margin:10px 0 18px;overflow-wrap:anywhere}
+#configModal .cx-team-head {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+#configModal .cx-team-code {font-size:19px;font-weight:650;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--ga-accent);padding-left:5px}
+#configModal [data-team-time] {color:var(--ga-secondary);font-variant-numeric:tabular-nums;font-size:12px}
+#configModal .cx-team-facts {display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;margin:10px 0 14px;font-size:13px}
+#configModal .cx-team-facts dt {color:var(--ga-secondary)}
+#configModal .cx-team-facts dd {margin:0;overflow-wrap:anywhere}
+#configModal .cx-team-card .cx-line {padding:10px 0 0;border-top:1px solid var(--ga-line);border-bottom:0}
+#configModal .cx-team-card p {font-size:13px;color:var(--ga-secondary)}
+#removeKeyRow:not([hidden]) {display:flex;align-items:center;flex-direction:row;gap:7px}
+#removeKeyRow input {width:auto;margin:0}
+@media(max-width:430px) {
+  #configModal #cxTabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px }
+  #configModal #cxTabs button { min-width:0; margin:0; padding:6px 2px; text-align:center }
+}

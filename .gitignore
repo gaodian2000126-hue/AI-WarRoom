@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local databases, user data, and secrets (NEVER commit)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.key
+agents_api.json
+ds_config.json
+connector-keys/
+uploads/
+.env
+.env.*
+
+# Embedded runtimes and release binaries (distribute via Releases)
+runtime/
+dist/
+build/
+*.exe
+*.dll
+*.zip
+*.msi
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp

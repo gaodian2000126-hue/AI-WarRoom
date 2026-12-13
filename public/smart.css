@@ -1,0 +1,262 @@
+/* Primary navigation fits between the room name and advanced controls. */
+#smartNav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  background: var(--ga-sidebar);
+  border-radius: 11px;
+}
+#smartNav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px clamp(10px,1vw,16px);
+  border: 0;
+  border-radius: 8px;
+  font: 550 13px/1.5 var(--ga-ui-font);
+  color: var(--ga-secondary);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#smartNav svg { height: 17px; width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#smartNav button:hover { background: var(--ga-hover); }
+#smartNav [aria-current=page] { color: var(--ga-accent); background: var(--ga-surface); box-shadow: var(--ga-shadow); font-weight: 650; }
+#smartHandoff {
+  flex: none;
+  background: var(--ga-tint);
+  color: var(--ga-accent);
+  font: 600 13px/1.55 var(--ga-ui-font);
+  border-radius: 9px;
+  padding: 7px 11px;
+  margin-left: auto;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+#smartHandoff:focus-visible { outline: var(--ga-outline); outline-offset: 2px; }
+#smartHandoff:hover { background: var(--ga-accent); color: var(--ga-on-accent); }
+#msgInput:placeholder-shown + .composer-send-row #smartHandoff, .composer-send-row:has(#btnSend:disabled) #smartHandoff { display: none; }
+@container (max-width: 500px) {
+  .wr-chat-pane .composer-send-row:has(#smartHandoff) { gap: 5px; }
+  #smartHandoff { padding: 7px; font-size: 12px; }
+}
+#smartActive { color: var(--ga-on-accent); background: var(--ga-accent); padding: 0 5px; border-radius: 10px; font-size: 11px; }
+.wr-chat-pane.sm-visible > :is(#messagesWrap,#dropOverlay,#typingBar,.chat-composer) { display: none !important; }
+:is(#smartStage,#smartNav,#smartConfirm) [hidden],#smartStage[hidden] { display:none !important; }
+:is(#smartStage,#smartNav,#smartConfirm) :focus-visible { outline: var(--ga-outline); outline-offset: 2px; }
+:is(#smartStage,#smartConfirm) {
+  font: 400 14px/1.65 var(--ga-ui-font);
+  color: var(--ga-ink);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#smartStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 var(--ga-gutter);
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  scroll-padding-block: 20px 64px;
+}
+#smartStage .sm-wrap {
+  margin: auto;
+  width: min(100%,860px);
+  padding: clamp(20px,4vh,36px) 0 56px;
+}
+:is(#smartStage,#smartConfirm) :is(h2,h3,h4,p,fieldset) { min-width: 0; border: none; margin: 0; padding: 0; }
+:is(#smartStage,#smartConfirm) h2 { font: 650 21px/1.45 var(--ga-ui-font); }
+:is(#smartStage,#smartConfirm) h3 { font: 630 15px/1.5 var(--ga-ui-font); }
+#smartStage h4 { font: 630 14px/1.55 var(--ga-ui-font); }
+:is(#smartStage,#smartConfirm) :is(button,select,input,textarea) {
+  color: var(--ga-ink);
+  border: 1px solid var(--ga-line);
+  border-radius: 9px;
+  background: var(--ga-surface);
+  padding: 8px 11px;
+  font: 400 14px/1.55 var(--ga-ui-font);
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+:is(#smartStage,#smartConfirm) :is(select,input:not([type=checkbox]),textarea) {
+  width: 100%;
+  border-color: color-mix(in srgb,var(--ga-control-line) 54%,var(--ga-line));
+}
+:is(#smartStage,#smartConfirm) textarea { resize: vertical; min-height: 72px; }
+#smartStage :is(textarea,input)::placeholder { color: var(--ga-muted); }
+:is(#smartStage,#smartConfirm) button { padding: 8px 14px; font-size: 13px; font-weight: 550; cursor: pointer; }
+#smartStage :is(select,summary) { cursor: pointer; }
+:is(#smartStage,#smartConfirm) button:hover:enabled { background: var(--ga-hover); }
+:is(#smartStage,#smartConfirm) button.sm-primary {
+  color: var(--ga-on-accent);
+  background: var(--ga-accent);
+  border-color: transparent;
+  padding: 9px 18px;
+  font-weight: 630;
+}
+:is(#smartStage,#smartConfirm) button.sm-primary:hover:enabled { background: var(--ga-accent-hover); }
+#smartStage :is(.sm-link,.sm-plain) { background: transparent; border: none; padding: 5px 0; color: var(--ga-accent); }
+#smartStage .sm-link:hover:enabled { color: var(--ga-accent-hover); text-decoration: underline; background: transparent; }
+#smartStage .sm-plain { padding: 5px 8px; color: var(--ga-secondary); }
+#smartStage :is(button.sm-danger,.sm-error,#smartNetwork) { color: var(--ga-danger); }
+#smartStage .sm-ok { color: var(--ga-status-ok); }
+#smartStage :disabled:not(fieldset) { cursor: default; opacity: .58; }
+#smartStage label { font-weight: 560; color: var(--ga-secondary); }
+#smartStage :is(.sm-line,.sm-controls,.sm-box,fieldset,details,summary,section) { min-width: 0; }
+#smartStage .sm-line, :is(#smartStage,#smartConfirm) .sm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 13px;
+  flex-wrap: wrap;
+}
+:is(#smartStage,#smartConfirm) .sm-actions { justify-content: flex-end; gap: 8px; }
+#smartStage .sm-heading { margin-bottom: 18px; }
+#smartStage .sm-box {
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-line);
+  border-radius: 14px;
+  padding: clamp(13px,2.3vw,19px);
+  display: grid;
+  gap: 10px;
+}
+:is(#smartStage,#smartConfirm) .sm-muted, #smartStage small { color: var(--ga-muted); font-size: 13px; }
+#smartStage .sm-pre, #smartClientList { white-space: pre-wrap; }
+#smartStatus { margin-bottom: 24px; }
+#smartStage #smartStatus { gap: 5px; }
+#smartStage #smartStatus h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+#smartReady::before { content: ""; width: 8px; height: 8px; flex: none; background: currentColor; border-radius: 50%; }
+#smartMembers { justify-self: start; margin-block: 4px !important; }
+#smartClients { color: var(--ga-secondary); font-size: 13px; }
+#smartClients summary { width: fit-content; }
+#smartClientList { line-height: 1.85; margin-top: 7px; }
+#smartClientList .sm-client { padding: 7px 0; border-top: 1px solid var(--ga-line); }
+#smartClientList .sm-client button { padding-block: 4px; color: var(--ga-accent); }
+#smartClientList p { margin-bottom: 8px; }
+#smartNetwork:not(:empty) { margin-bottom: 15px; }
+#smartNotice {
+  position: sticky;
+  z-index: 2;
+  bottom: 9px;
+  margin: -45px auto 7px;
+  width: fit-content;
+  max-width: min(100%,780px);
+  max-height: 112px;
+  overflow: auto;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--ga-surface);
+  color: var(--ga-accent);
+  border: 1px solid var(--ga-line);
+  box-shadow: var(--ga-popup-shadow);
+  font-size: 13px;
+}
+#smartStage :is(#smartDraft,#smartPreview,#smartDetail) { display: grid; gap: 15px; grid-template-columns: minmax(0,1fr); }
+#smartStage #smartGoal { font-size: 15px; line-height: 1.7; border-radius: 13px; padding: 14px; }
+#smartStage label[for=smartGoal] { font-size: 16px; color: var(--ga-ink); font-weight: 630; }
+#smartStage :is(.sm-controls,#smartItems) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+#smartStage .sm-controls { grid-template-columns: minmax(110px,1fr) minmax(220px,1.8fr); }
+#smartStage :is(.sm-controls,.smart-item,#smartDetail) > label { display: grid; gap: 6px; min-width: 0; }
+#smartStage .sm-path { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; }
+#smartStage .sm-tail { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--ga-line); }
+#smartStage .sm-tail p { flex: 1 1 220px; }
+#smartStage .sm-tail button { margin-left: auto; }
+#smartPicker { margin-top: 6px; display: grid; gap: 10px; }
+#smartFiles, #smartOwnership { max-height: 250px; overflow: auto; overscroll-behavior: contain; padding: 3px; }
+#smartStage :is(.sm-owner,.sm-file,.sm-check) { display: flex; min-width: 0; align-items: center; gap: 10px; font-size: 13px; font-weight: 460; }
+#smartStage :is(.sm-owner,.sm-file) + label { border-top: 1px solid var(--ga-line); }
+#smartStage :is(.sm-file,.sm-check) { cursor: pointer; padding: 8px; }
+#smartStage .sm-file:hover { background: var(--ga-hover); }
+#smartStage .sm-lead { gap: 9px; cursor: pointer; font-size: 14px; color: var(--ga-ink); }
+#smartStage .sm-lead small { display: inline-block; margin-left: 10px; }
+#smartStage .sm-file small { flex: none; margin-left: auto; }
+#smartStage .sm-owner { justify-content: space-between; padding: 7px 0; }
+#smartStage .sm-owner select { flex: none; width: 102px; padding: 6px; font-size: 13px; }
+#smartStage input[type=checkbox] { cursor: pointer; flex: none; accent-color: var(--ga-accent); width: 16px; height: 16px; padding: 0; }
+#smartFileCount,#smartSelection { color: var(--ga-accent); font-size: 13px; }
+#smartFiles.sm-no-match::after { content: "没有匹配文件"; color: var(--ga-muted); }
+#smartEmpty { margin: 10vh auto; max-width: 400px; text-align: center; }
+#smartStage #smartEmpty p { margin: 8px 0 20px; }
+#smartProgress { width: 100%; height: 6px; border: 0; appearance: none; border-radius: 8px; overflow: hidden; }
+#smartProgress::-webkit-progress-bar { background: var(--ga-line); }
+#smartProgress::-webkit-progress-value { background: var(--ga-accent); }
+#smartSummary { max-height: 50dvh; overflow: auto; line-height: 1.8; }
+#smartResults { border-top: 1px solid var(--ga-line); }
+#smartStage .sm-result { border-bottom: 1px solid var(--ga-line); padding: 12px 0; }
+#smartStage .sm-result summary { font-weight: 560; }
+#smartStage .sm-result p { margin-top: 10px; }
+#smartStage .sm-tag { padding: 2px 6px; margin-left: 8px; border-radius: 6px; white-space: nowrap; background: var(--ga-tint); color: var(--ga-accent); }
+#smartDiffs:empty { display: none; }
+#smartStage .sm-change { display: grid; gap: 7px; border-top: 1px solid var(--ga-line); padding-top: 15px; margin-top: 12px; }
+#smartStage .sm-proposal { font-size: 13px; padding: 5px 0; }
+#smartStage .sm-diff {
+  margin: 0;
+  max-height: 365px;
+  min-width: 0;
+  overflow: auto;
+  background: var(--ga-canvas);
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid var(--ga-line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 Consolas, monospace;
+  tab-size: 4;
+}
+.sm-diff span { display: block; padding: 0 11px; }
+.sm-diff .sm-added { background: var(--ga-tint); color: var(--ga-status-ok); }
+.sm-diff .sm-removed { background: color-mix(in srgb,var(--ga-danger) 10%,transparent); color: var(--ga-danger); }
+.sm-diff .sm-hunk { color: var(--ga-muted); }
+#smartConfirm {
+  width: min(555px,calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  box-shadow: var(--ga-popup-shadow);
+  border: 1px solid var(--ga-line);
+  border-radius: 16px;
+  background: var(--ga-surface);
+  padding: 0 clamp(15px,3vw,24px);
+  margin: auto;
+}
+#smartConfirm::backdrop { background: rgb(15 20 18 / 38%); }
+#smartConfirm[open] { display: flex; flex-direction: column; }
+#smartConfirm h2 { flex: none; padding: 18px 0 14px; font-size: 18px; }
+#smartFacts { min-height: 0; overflow: auto; padding-right: 5px; }
+#smartFacts :is(p,h3,ul) { margin: 0 0 10px; white-space: pre-wrap; }
+#smartFacts h3 { font-size: 14px; margin-bottom: 3px; }
+#smartFacts ul { padding-left: 20px; }
+#smartConfirm footer { flex: none; padding: 14px 0; border-top: 1px solid var(--ga-line); }
+@container (max-width: 865px) {
+  .wr-chat-pane .chat-topbar:has(#smartNav) { height: auto; gap: 4px 8px; flex-wrap: wrap; padding-block: 8px; }
+  #smartNav { order: 3; flex-basis: 100%; }
+  #smartNav button { flex: 1; padding: 5px 8px; }
+  .wr-chat-pane .chat-title-wrap { flex: 1 1 0; }
+}
+@container (max-width: 655px) {
+  #smartStage .sm-lead small { display: block; margin-left: 0; margin-top: 2px; }
+  #smartStage #smartItems { grid-template-columns: minmax(0,1fr); }
+  #smartStage { padding: 0 13px; scrollbar-gutter: auto; }
+  #smartStage .sm-wrap { padding-top: 15px; }
+  #smartStage .sm-path { grid-template-columns: 1fr 1fr; }
+  #smartStage .sm-path input { grid-column: 1/-1; }
+  #smartStage .sm-heading { margin-bottom: 11px; }
+  #smartStage h2 { font-size: 18px; }
+  #smartStage .sm-heading .sm-actions { gap: 3px; }
+  #smartStage .sm-heading button { padding: 7px 9px; }
+}
+@container (max-width: 460px) {
+  #smartStage .sm-controls { grid-template-columns: minmax(0,1fr); }
+  #smartNav svg { width: 15px; height: 15px; }
+  #smartStage .sm-tail p { flex-basis: 100%; }
+  #smartStage .sm-tail button { width: 100%; }
+}
+@media (max-height: 530px) {
+  .wr-chat-pane .chat-topbar:has(#smartNav) { padding-block: 3px; gap: 0 6px; }
+  #smartNav button { padding-block: 3px; }
+}

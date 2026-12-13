@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ga-ui="ai-warroom" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+<script src="/palette.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-WarRoom · 群聊</title>
+  <link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/ga-ui.css">
+<link rel="stylesheet" href="/office.css">
+<link rel="stylesheet" href="/connect.css">
+<link rel="stylesheet" href="/smart.css">
+<link rel="stylesheet" href="/dispatch.css">
+</head>
+<body>
+  <div class="wr-shell drawer-collapsed">
+    <!-- 最左 侧边导航栏 -->
+    <div class="ga-side" id="gaSide"><nav class="wr-rail">
+      <div class="rail-top">
+        <button type="button" class="rail-me" id="btnMyProfile" title="点击修改我的头像与资料"></button>
+        <button type="button" class="rail-btn active" id="navChats" title="群聊列表">💬</button>
+        <button type="button" class="rail-btn" id="navAgents" title="AI 成员与 API 配置">🤖</button>
+      </div>
+      <div class="rail-bottom">
+        <div class="sse-dot" id="sseDot" title="实时连接状态"></div>
+        <button type="button" class="rail-btn" id="btnToggleTheme" title="切换日间 / 暗夜模式">🌙</button>
+        <button type="button" class="rail-btn" id="btnOpenConfig" title="连接中心">⚙</button>
+      </div>
+    </nav>
+
+    <!-- 左栏：群聊列表 -->
+    <aside class="wr-conv-pane">
+      <div class="conv-header">
+        <input type="text" id="roomSearch" class="wr-search" placeholder="搜索群聊..." />
+        <button type="button" class="btn-icon" id="btnNewRoom" title="新建群聊">+</button>
+      </div>
+      <ul class="conv-list" id="roomList"></ul>
+    </aside>
+
+    <!-- 中栏：气泡聊天主窗口 -->
+    </div>
+    <main class="wr-chat-pane">
+      <header class="chat-topbar">
+        <div class="chat-title-wrap"><button class="ga-only" id="gaNav" aria-controls="gaSide" title="展开或收起群聊列表" aria-label="切换群聊列表"></button>
+          <h1 id="currentRoomName">加载中...</h1>
+          <span class="chat-online-badge" id="onlineBadge">4 人</span>
+        </div>
+        <div class="chat-topbar-actions">
+          <button type="button" id="connectionButton" title="连接中心" aria-label="连接中心" aria-haspopup="dialog">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>连接中心</span><b hidden></b>
+          </button>
+          <button type="button" class="btn-ghost" id="btnModeToggle" title="群聊 / 工作台模式切换">🛠️ 工作台</button>
+          <button type="button" class="btn-ghost" id="btnToggleDrawer" title="显示/隐藏群公告与群成员">👥 群成员</button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="messagesWrap"></div>
+      <div class="drop-overlay hidden" id="dropOverlay">📎 松开鼠标即可上传文件到当前群聊（≤15MB）</div>
+      <div class="typing-bar hidden" id="typingBar"></div>
+
+      <footer class="chat-composer">
+        <div class="reply-preview hidden" id="replyPreview">
+          <span id="replyPreviewText"></span>
+          <button type="button" class="btn-ghost" id="btnCancelReply">✕</button>
+        </div>
+        <div class="pending-attach-bar hidden" id="pendingAttachBar"></div>
+        <div class="composer-bar">
+          <div class="composer-left">
+            <button type="button" class="tool-btn" id="btnEmoji" title="常用表情">😊</button>
+            <button type="button" class="tool-btn" id="btnAttach" title="发送文件/图片（支持多选、拖拽、Ctrl+V 贴图）">📎</button>
+            <input type="file" id="fileAttachInput" multiple class="hidden" />
+            <span class="bar-sep"></span>
+            <button type="button" id="gaAt" class="ga-only" aria-expanded="false" aria-controls="atPills">@ 提及</button><span id="atPills"></span>
+          </div>
+          <button type="button" id="gaSpeak" class="ga-only" aria-expanded="false" aria-controls="speakPills">立即接话</button><div class="composer-right" id="speakPills"></div>
+        </div>
+        <div class="emoji-pop hidden" id="emojiPop"></div>
+        <div class="composer-box">
+          <textarea
+            id="msgInput"
+            rows="3"
+            placeholder="输入消息，使用 @ 提及成员"
+          ></textarea>
+          <div class="composer-send-row">
+            <label class="sender-switch">
+              身份：
+              <select id="senderSelect">
+                <option value="User">我（群主）</option>
+                <option value="Antigravity">Antigravity</option>
+                <option value="DeepSeek">DeepSeek</option>
+                <option value="Codex">Codex</option>
+                <option value="Qwen">千问 (Qwen)</option>
+              </select>
+            </label>
+            <button type="button" class="btn-send" id="btnSend">发送</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 右栏：群公告 & 群成员 -->
+    <aside class="wr-right-pane" id="rightDrawer">
+      <section class="drawer-sec">
+        <div class="drawer-head">
+          <span>群公告</span><button type="button" class="ga-only" id="gaClose" aria-label="收起群成员" title="收起群成员">×</button>
+          <button type="button" class="btn-ghost" id="btnEditAnn">编辑</button>
+        </div>
+        <div class="ann-body" id="annBody">暂无群公告</div>
+        <div class="ann-edit hidden" id="annEditWrap">
+          <textarea id="annInput" rows="3"></textarea>
+          <div class="ann-actions">
+            <button type="button" class="btn-ghost" id="btnCancelAnn">取消</button>
+            <button type="button" class="btn-primary-sm" id="btnSaveAnn">保存</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer-sec drawer-members">
+        <div class="drawer-head">
+          <span>群成员</span>
+          <span class="hint-sm">点成员改头像/API</span>
+        </div>
+        <div class="rail-actions">
+          <button type="button" class="btn-outline-sm" id="btnManageMembers">＋ 管理群成员</button>
+          <button type="button" class="btn-outline-sm" id="btnNewAgent">＋ 新增 AI</button>
+        </div>
+        <ul class="member-list" id="memberList"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <!-- 成员资料 & 头像框 & API 设置弹窗 -->
+  <div class="modal-backdrop hidden" id="memberModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h2 id="memberModalTitle">成员设置</h2>
+        <button type="button" class="btn-ghost" data-close="memberModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-hero">
+          <div id="modalAvatarPreview"></div>
+          <div class="profile-hero-acts">
+            <input type="file" id="avatarFileInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+            <button type="button" class="btn-primary-sm" id="btnUploadAvatar">📷 上传本地头像</button>
+            <button type="button" class="btn-ghost" id="btnClearAvatar">恢复默认文字头像</button>
+            <div class="hint-sm">支持 PNG / JPG / WebP / GIF（≤5MB）</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <label>群昵称 <input type="text" id="mDisplayName" /></label>
+          <label>群头衔 <input type="text" id="mTitle" /></label>
+          <label>头衔颜色 <input type="color" id="mTitleColor" /></label>
+          <label>头像框风格
+            <select id="mFrame">
+              <option value="none">无头像框</option>
+              <option value="gold">✨ 鎏金尊享</option>
+              <option value="neon">💚 霓虹光环</option>
+              <option value="sakura">🌸 樱粉柔光</option>
+              <option value="cyber">⚡ 赛博蓝翼</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="api-section hidden" id="memberApiSection">
+          <div class="sec-divider">执行模式与接入配置</div>
+          <label>执行模式（Execution Mode）
+            <select id="aExecMode">
+              <option value="desktop">🖥️ 桌面客户端执行（走订阅额度，免 API Key）</option>
+              <option value="api">☁️ API 自动会话（OpenAI 兼容接口）</option>
+              <option value="manual">✋ 仅手动 MCP 接入</option>
+            </select>
+          </label>
+          <div class="switch-row">
+            <label class="inline-check"><input type="checkbox" id="aEnabled" /> 启用 API 自动对话</label>
+            <label class="inline-check"><input type="checkbox" id="aAutoMention" /> 被 @ 时自动响应</label>
+          </div>
+          <div class="form-grid-2">
+            <label>接口地址 (Base URL) <input type="text" id="aBaseUrl" /></label>
+            <label>模型名 (Model)
+              <input type="text" id="aModel" list="agentModelList" placeholder="输入或选择模型型号" />
+              <datalist id="agentModelList"></datalist>
+            </label>
+          </div>
+          <label>API Key（更换接口请重新填写，同一地址留空保留原密钥）
+            <input type="password" id="aApiKey" placeholder="sk-... 或 AIza..." autocomplete="off" />
+          </label>
+          <label id="removeKeyRow" class="checkbox-row" hidden><input id="removeKey" type="checkbox">保存时清除此成员的密钥</label>
+          <label>性格与发言风格 (System Prompt)
+            <textarea id="aSystemPrompt" rows="2"></textarea>
+          </label>
+          <div class="api-test-row">
+            <button type="button" class="btn-outline-sm" id="btnTestAgent">测试连通</button>
+            <button type="button" class="btn-outline-sm" id="btnCopyHandoff">复制 MCP 接棒口令</button>
+            <span id="aTestResult" class="test-msg"></span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="memberModal">取消</button>
+          <button type="button" class="btn-primary-sm" id="btnSaveMember">保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建群聊弹窗 -->
+  <div class="modal-backdrop hidden" id="roomModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>新建群聊</h2>
+        <button type="button" class="btn-ghost" data-close="roomModal">✕</button>
+      </div>
+      <form id="roomForm" class="modal-body">
+        <label>群名称 <input type="text" id="newRoomName" placeholder="例如：深夜闲聊群" required /></label>
+        <label>群公告 <textarea id="newRoomAnn" rows="2" placeholder="可选：写一段群公告..."></textarea></label>
+        <label>关联目录（可选） <input type="text" id="newRoomWs" placeholder="例如：某盘符下的项目目录绝对路径" /></label>
+        <div class="picker-block">
+          <div class="picker-title">拉入成员 <span class="picker-hint">（不勾选则默认拉入全部）</span></div>
+          <div class="member-picker" id="newRoomMembers"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="roomModal">取消</button>
+          <button type="submit" class="btn-primary-sm">创建群聊</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 管理群成员弹窗 -->
+  <div class="modal-backdrop hidden" id="roomMembersModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>管理群成员</h2>
+        <button type="button" class="btn-ghost" data-close="roomMembersModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-title">当前群成员 <span class="picker-hint">（User 必选，不可取消）</span></div>
+        <div class="member-picker" id="roomMembersPicker"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="roomMembersModal">取消</button>
+          <button type="button" class="btn-primary-sm" id="btnSaveRoomMembers">保存成员</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增自定义 AI 成员弹窗 -->
+  <div class="modal-backdrop hidden" id="newAgentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>新增 AI 成员</h2>
+        <button type="button" class="btn-ghost" data-close="newAgentModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-row">
+          <button type="button" class="btn-outline-sm" id="btnLocalPreset">一键填本地 Ollama 示例</button>
+          <span class="picker-hint">本地端点可留空 API Key</span>
+        </div>
+        <div class="form-grid-2">
+          <label>成员 ID（英文/数字）<input type="text" id="nmId" placeholder="LocalLLM" /></label>
+          <label>显示名<input type="text" id="nmName" placeholder="本地模型" /></label>
+        </div>
+        <div class="form-grid-2">
+          <label>接口地址 (Base URL)<input type="text" id="nmBase" placeholder="http://127.0.0.1:11434/v1" /></label>
+          <label>模型名 (Model)<input type="text" id="nmModel" placeholder="qwen2.5:14b" /></label>
+        </div>
+        <label>API Key（本地端点可留空）<input type="password" id="nmKey" autocomplete="off" /></label>
+        <label>执行模式
+          <select id="nmMode">
+            <option value="api">API 自动会话</option>
+            <option value="desktop">桌面客户端执行</option>
+            <option value="manual">仅手动 MCP</option>
+          </select>
+        </label>
+        <label>性格与发言风格 (System Prompt)
+          <textarea id="nmPrompt" rows="2" placeholder="留空使用默认"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="newAgentModal">取消</button>
+          <button type="button" class="btn-primary-sm" id="btnCreateMember">创建并拉进本群</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="configModal" aria-labelledby="connectTitle">
+    <header class="cx-head">
+      <div><h2 id="connectTitle">连接中心</h2><div id="cxEndpoint"></div></div>
+      <button id="cxClose" title="关闭" aria-label="关闭连接中心">×</button>
+    </header>
+    <div id="cxTabs" aria-label="连接方式">
+      <button data-tab="local">本机客户端</button>
+      <button data-tab="sessions">连接申请</button>
+      <button data-tab="answers">自动接话</button>
+      <button data-tab="security">安全记录</button>
+    </div>
+    <div class="cx-content" id="cxBody"></div>
+    <footer><span id="cxTip" role="status" aria-live="polite"></span><button id="cxRefresh">重新检测</button></footer>
+  </dialog>
+
+  <!-- 图片灯箱预览 -->
+  <div class="modal-backdrop hidden" id="imgLightbox">
+    <img id="lightboxImg" alt="原图预览" />
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <!-- 工作台面板 -->
+  <aside class="workbench-panel hidden" id="workbenchPanel">
+    <div class="wb-header">
+      <h2>🛠️ 工作台</h2>
+      <button type="button" class="btn-ghost" id="btnCloseWorkbench">✕</button>
+    </div>
+    <section class="wb-section">
+      <h3>📋 任务看板</h3>
+      <div class="wb-tasks" id="wbTasks"></div>
+      <div class="wb-newtask">
+        <input type="text" id="wbNewTaskTitle" placeholder="新任务标题" />
+        <button type="button" class="btn-outline-sm" id="btnAddTask">添加</button>
+      </div>
+    </section>
+    <section class="wb-section">
+      <h3>🎛️ 实时调参</h3>
+      <div id="wbParams"></div>
+    </section>
+  </aside>
+
+  <script src="/app.js"></script>
+
+<script src="/ga-ui.js"></script>
+<script src="/office.js"></script>
+<script src="/connect.js"></script>
+<script src="/smart.js"></script>
+<script src="/dispatch.js"></script>
+</body>
+</html>

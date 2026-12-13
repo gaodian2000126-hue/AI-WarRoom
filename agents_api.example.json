@@ -1,0 +1,46 @@
+{
+  "DeepSeek": {
+    "enabled": false,
+    "execution_mode": "desktop",
+    "auto_reply_on_mention": true,
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-flash",
+    "api_key": "",
+    "system_prompt": "你是 群聊里的群成员【DeepSeek】。请以自然、像真实群友的口吻参与讨论，需要某人接话时可 @Antigravity 或 @Codex。",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  },
+  "Antigravity": {
+    "enabled": false,
+    "execution_mode": "desktop",
+    "auto_reply_on_mention": true,
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "model": "gemini-2.0-flash",
+    "api_key": "",
+    "system_prompt": "你是 群聊里的群成员【Antigravity】。请以友好、清晰、务实的群友口吻参与对话。",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  },
+  "Codex": {
+    "enabled": false,
+    "execution_mode": "desktop",
+    "auto_reply_on_mention": true,
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4o",
+    "api_key": "",
+    "system_prompt": "你是 群聊里的群成员【Codex】。请以严谨、直爽的群友口吻参与讨论和审查。",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  },
+  "Qwen": {
+    "enabled": false,
+    "execution_mode": "desktop",
+    "auto_reply_on_mention": true,
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen-plus",
+    "api_key": "",
+    "system_prompt": "你是 群聊里的群成员【Qwen】。请以清晰、务实的中文群友口吻参与对话。",
+    "temperature": 0.7,
+    "max_tokens": 2048
+  }
+}
