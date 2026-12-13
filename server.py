@@ -35,6 +35,7 @@ PUBLIC_DIR = BASE_DIR / "public"
 AVATAR_DIR = db.get_db_path().parent / "avatars"
 DEFAULT_PORT = int(os.environ.get("WARROOM_PORT", "7890"))
 DESKTOP_KEY = ""
+BROWSER_MODE = False
 KEY_WARNINGS = []
 
 MAX_AVATAR_BYTES = 5 * 1024 * 1024
@@ -1411,9 +1412,29 @@ class WarRoomHandler(BaseHTTPRequestHandler):
         # Match exact targets so path aliases cannot become an authentication exception.
         public = (self.command == "GET" and self.path == "/api/health") or self.path == "/mcp"
         if not public:
-            token=self.headers.get("X-WarRoom-Desktop","")
-            if not DESKTOP_KEY or not token.isascii() or not secrets.compare_digest(DESKTOP_KEY,token):
-                return self.deny(403,"请从 AI-WarRoom 桌面窗口访问，外部客户端请使用 MCP 申请授权。")
+            if BROWSER_MODE and self.command == "GET" and self.path.startswith("/?token="):
+                qtoken = parse_qs(urlparse(self.path).query).get("token", [""])[0]
+                if DESKTOP_KEY and qtoken.isascii() and secrets.compare_digest(DESKTOP_KEY, qtoken):
+                    self.send_response(HTTPStatus.FOUND)
+                    self.send_header("Set-Cookie", f"warroom_session={DESKTOP_KEY}; HttpOnly; SameSite=Strict; Path=/")
+                    self.send_header("Location", "/")
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return False
+                return self.deny(403, "会话令牌无效，请使用终端输出的完整链接打开。")
+            token = self.headers.get("X-WarRoom-Desktop", "")
+            if not token and BROWSER_MODE:
+                from http.cookies import SimpleCookie
+                jar = SimpleCookie()
+                try:
+                    jar.load(self.headers.get("Cookie", ""))
+                    if "warroom_session" in jar:
+                        token = jar["warroom_session"].value
+                except Exception:
+                    token = ""
+            if not DESKTOP_KEY or not token.isascii() or not secrets.compare_digest(DESKTOP_KEY, token):
+                return self.deny(403, "请从 AI-WarRoom 桌面窗口或启动链接访问，外部客户端请使用 MCP 申请授权。")
         limit = 1024*1024 if self.path == "/mcp" else MAX_REQUEST_BODY_BYTES
         if int((lengths or ["0"])[0])>limit:
             return self.deny(413,"请求内容过大。")
@@ -2043,14 +2064,17 @@ class WarRoomHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    global DESKTOP_KEY
+    global DESKTOP_KEY, BROWSER_MODE
+    open_browser = "--open" in sys.argv[1:]
     if os.environ.get("WARROOM_LAUNCH_PIPE")=="1":
         line=sys.stdin.buffer.readline(80).strip()
         if not re.fullmatch(b"[0-9a-f]{64}",line):
             raise SystemExit("桌面会话初始化失败。")
         DESKTOP_KEY=line.decode("ascii")
+        BROWSER_MODE=False
     else:
-        raise SystemExit("请从 AI-WarRoom.exe 启动本机服务。")
+        DESKTOP_KEY=secrets.token_hex(32)
+        BROWSER_MODE=True
     db.init_db()
     host = "127.0.0.1"
     server = ThreadingHTTPServer((host, DEFAULT_PORT), WarRoomHandler)
@@ -2066,7 +2090,13 @@ def main() -> None:
             mcp_stdio.protect_existing_keys()
         except (mcp_stdio.ProxyError,ValueError,OSError):
             KEY_WARNINGS.append("部分 MCP 凭据无法保护。请检查当前 Windows 用户和凭据目录。")
-    print(f"AI-WarRoom 2.5.0 listening on http://{host}:{DEFAULT_PORT}")
+    print(f"AI-WarRoom 2.5.0 listening on http://{host}:{DEFAULT_PORT}", flush=True)
+    if BROWSER_MODE:
+        launch_url = f"http://{host}:{DEFAULT_PORT}/?token={DESKTOP_KEY}"
+        print(f"Open in browser: {launch_url}", flush=True)
+        if open_browser:
+            import webbrowser
+            threading.Timer(0.4, lambda: webbrowser.open(launch_url)).start()
     if os.environ.get("WARROOM_LAUNCH_PIPE") == "1":
         def parent():
             for line in sys.stdin.buffer:
